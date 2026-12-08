@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), "Iowan Old Style", Georgia, serif;
+  --font-arabic: var(--font-amiri), "Traditional Arabic", serif;
+}
+
+@theme {
+  --color-cream-50: #fdfbf7;
+  --color-cream-100: #f8f3ea;
+  --color-cream-200: #f1e8d9;
+  --color-cream-300: #e7dac5;
+  --color-sand-400: #d8c5a6;
+  --color-sand-500: #c4ab85;
+
+  --color-ink-950: #080d18;
+  --color-ink-900: #101827;
+  --color-ink-800: #1c2638;
+  --color-ink-700: #2c374b;
+  --color-ink-600: #475267;
+  --color-ink-500: #687386;
+  --color-ink-400: #8c96a6;
+
+  --color-navy-950: #050a14;
+  --color-navy-900: #0a1424;
+  --color-navy-800: #12213a;
+  --color-navy-700: #1c2f4d;
+  --color-navy-600: #2a4062;
+  --color-navy-100: #e6ebf3;
+  --color-navy-50: #f1f4f9;
+
+  /* Couleur fonctionnelle réservée aux erreurs et suppressions. */
+  --color-bordeaux-950: #3a0d14;
+  --color-bordeaux-900: #4b121b;
+  --color-bordeaux-800: #5e1823;
+  --color-bordeaux-700: #742130;
+  --color-bordeaux-600: #8c2d3e;
+  --color-bordeaux-100: #f6e5e7;
+  --color-bordeaux-50: #fbf0f1;
+
+  --color-gold-800: #6b4f22;
+  --color-gold-700: #85652f;
+  --color-gold-600: #9f7c42;
+  --color-gold-500: #bf995a;
+  --color-gold-400: #cfaf77;
+  --color-gold-300: #e0c8a1;
+  --color-gold-200: #ecdcc0;
+  --color-gold-100: #f6eedf;
+
+  --shadow-card: 0 1px 2px rgba(8, 13, 24, 0.04), 0 12px 32px -18px rgba(8, 13, 24, 0.22);
+  --shadow-soft: 0 24px 60px -32px rgba(8, 13, 24, 0.35);
+
+  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@layer base {
+  * {
+    min-width: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-cream-100);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    font-feature-settings: "kern";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--color-navy-800);
+    color: var(--color-cream-50);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .container-page {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .paper {
+    background-color: var(--color-cream-100);
+    background-image:
+      radial-gradient(ellipse 70% 45% at 12% -8%, rgba(185, 146, 85, 0.13), transparent 60%),
+      radial-gradient(ellipse 55% 40% at 100% 4%, rgba(18, 33, 58, 0.07), transparent 55%);
+  }
+
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-gold-700);
+  }
+
+  .hairline {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(133, 101, 47, 0.45) 18%,
+      rgba(133, 101, 47, 0.45) 82%,
+      transparent
+    );
+  }
+
+  .ornament {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--color-gold-600);
+  }
+
+  .ornament::before,
+  .ornament::after {
+    content: "";
+    display: block;
+    width: 2.25rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.55;
+  }
+
+  .arch-frame {
+    border-radius: 999px 999px 1.25rem 1.25rem;
+  }
+
+  .text-shadow-none {
+    text-shadow: none;
+  }
+}
+
+/* Styles du lecteur PDF -------------------------------------------------- */
+.pdf-stage .react-pdf__Page {
+  margin-inline: auto;
+}
+
+.pdf-stage .react-pdf__Page__canvas {
+  max-width: 100%;
+  height: auto !important;
+  border-radius: 2px;
+}
+
+.pdf-stage .react-pdf__Page__textContent {
+  border-radius: 2px;
+}
+
+.pdf-stage .react-pdf__Page__annotations {
+  pointer-events: auto;
+}
+
+.pdf-thumb .react-pdf__Page__canvas {
+  width: 100% !important;
+  height: auto !important;
+}
+
+/* Barres de défilement discrètes ---------------------------------------- */
+.scrollbar-subtle {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(104, 115, 134, 0.4) transparent;
+}
+
+.scrollbar-subtle::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scrollbar-subtle::-webkit-scrollbar-thumb {
+  background-color: rgba(104, 115, 134, 0.36);
+  border-radius: 999px;
+}
+
+/* Impression de l'affiche QR ------------------------------------------- */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .container-page,
+  .qr-page {
+    max-width: none !important;
+    padding-inline: 0 !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    width: 210mm !important;
+    max-width: none !important;
+    min-height: 297mm !important;
+    margin: 0 auto !important;
+  }
+
+  .print-sheet img {
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
